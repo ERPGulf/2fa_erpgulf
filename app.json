@@ -1,0 +1,36 @@
+{
+    "expo": {
+        "name": "ERPGulf Authenticator",
+        "slug": "authenticator",
+        "version": "1.0.0",
+        "orientation": "portrait",
+        "userInterfaceStyle": "light",
+        "ios": {
+            "bundleIdentifier": "com.erpgulf.authenticatorexample"
+        },
+        "android": {
+            "package": "com.erpgulf.authenticatorexample"
+        },
+        "plugins": [
+            "expo-router",
+            [
+                "@erpgulf/authenticator",
+                {
+                    "cameraPermission": "Allow $(PRODUCT_NAME) to scan sign-in QR codes.",
+                    "faceIDPermission": "Allow $(PRODUCT_NAME) to use Face ID to unlock your codes."
+                }
+            ],
+            [
+                "expo-image-picker",
+                {
+                    "microphonePermission": false
+                }
+            ],
+            "expo-notifications"
+        ],
+        "scheme": "erpgulfauthenticator",
+        "experiments": {
+            "typedRoutes": true
+        }
+    }
+}

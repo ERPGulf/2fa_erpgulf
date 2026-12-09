@@ -1,0 +1,19 @@
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Generated native projects (npx expo prebuild)
+ios/
+android/
+
+# Firebase config: never commit (see app.config.js)
+google-services.json
+GoogleService-Info.plist
+
+# Local env and OS files
+.env*.local
+.DS_Store
+*.log
+.env
