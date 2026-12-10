@@ -5,11 +5,19 @@
         "version": "1.0.0",
         "orientation": "portrait",
         "userInterfaceStyle": "light",
+        "backgroundColor": "#FFFFFF",
+        "icon": "./assets/images/icon.png",
         "ios": {
-            "bundleIdentifier": "com.erpgulf.authenticatorexample"
+            "bundleIdentifier": "com.erpgulf.authenticator",
+            "icon": "./assets/images/icon.png"
         },
         "android": {
-            "package": "com.erpgulf.authenticatorexample"
+            "package": "com.erpgulf.authenticator",
+            "adaptiveIcon": {
+                "foregroundImage": "./assets/images/adaptive-icon.png",
+                "monochromeImage": "./assets/images/adaptive-icon-monochrome.png",
+                "backgroundColor": "#FFFFFF"
+            }
         },
         "plugins": [
             "expo-router",
@@ -26,7 +34,22 @@
                     "microphonePermission": false
                 }
             ],
-            "expo-notifications"
+            [
+                "expo-notifications",
+                {
+                    "icon": "./assets/images/notification-icon.png",
+                    "color": "#77224C"
+                }
+            ],
+            [
+                "expo-splash-screen",
+                {
+                    "image": "./assets/images/splash-icon.png",
+                    "imageWidth": 200,
+                    "resizeMode": "contain",
+                    "backgroundColor": "#FFFFFF"
+                }
+            ]
         ],
         "scheme": "erpgulfauthenticator",
         "experiments": {

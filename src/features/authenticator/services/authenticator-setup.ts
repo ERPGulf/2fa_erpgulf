@@ -11,7 +11,7 @@ import { getPushToken } from '@/features/notifications/services/push-messaging';
  * approvals. The site picks the Firebase project by it, so it must stay the
  * bundle ID / package name registered in Firebase (app.json).
  */
-export const AUTHENTICATOR_APP_ID = 'com.erpgulf.authenticatorexample';
+export const AUTHENTICATOR_APP_ID = 'com.erpgulf.authenticator';
 
 export function authenticatorOptions(): AuthenticatorOptions {
     return { appId: AUTHENTICATOR_APP_ID, getPushToken };

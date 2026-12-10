@@ -19,10 +19,24 @@ function firebaseFile(variable, name) {
 // react-native-firebase's iOS pods need dynamic frameworks.
 const iosFrameworks = ['expo-build-properties', { ios: { useFrameworks: 'dynamic' } }];
 
+// Android: Kotlin's incremental build cache kept losing compiled classes of the
+// modules built from source (expo-constants' ConstantsModule), failing the
+// build with "Unresolved reference". A full Kotlin compile each build avoids it.
+const { withGradleProperties } = require('expo/config-plugins');
+function withoutKotlinIncremental(appConfig) {
+    return withGradleProperties(appConfig, (gradle) => {
+        gradle.modResults = gradle.modResults.filter(
+            (item) => !(item.type === 'property' && item.key === 'kotlin.incremental'),
+        );
+        gradle.modResults.push({ type: 'property', key: 'kotlin.incremental', value: 'false' });
+        return gradle;
+    });
+}
+
 module.exports = ({ config }) => {
     const android = firebaseFile('GOOGLE_SERVICES_JSON', 'google-services.json');
     const ios = firebaseFile('GOOGLE_SERVICE_INFO_PLIST', 'GoogleService-Info.plist');
-    const plugins = [...(config.plugins ?? []), iosFrameworks];
+    const plugins = [...(config.plugins ?? []), iosFrameworks, withoutKotlinIncremental];
     if (!android && !ios) {
         return { ...config, plugins };
     }
