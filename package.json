@@ -15,7 +15,7 @@
     "build:ios": "expo prebuild --clean && expo run:ios --device"
   },
   "dependencies": {
-    "@erpgulf/authenticator": "0.1.0",
+    "@erpgulf/authenticator": "0.1.1",
     "@react-native-firebase/app": "27.2.0",
     "@react-native-firebase/messaging": "27.2.0",
     "expo": "~57.0.34",
