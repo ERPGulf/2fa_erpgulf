@@ -17,7 +17,7 @@ function firebaseFile(variable, name) {
 }
 
 // react-native-firebase's iOS pods need dynamic frameworks.
-const iosFrameworks = ['expo-build-properties', { ios: { useFrameworks: 'dynamic' } }];
+const iosFrameworks = ['expo-build-properties', { ios: { useFrameworks: 'dynamic', usePrecompiledModules: false } }];
 
 // Android: Kotlin's incremental build cache kept losing compiled classes of the
 // modules built from source (expo-constants' ConstantsModule), failing the
