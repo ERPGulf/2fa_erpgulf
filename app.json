@@ -18,8 +18,7 @@
       },
       "entitlements": {
         "aps-environment": "production"
-      },
-      "appleTeamId": "SUPX86T2S8"
+      }
     },
     "android": {
       "package": "com.erpgulf.authenticator",
