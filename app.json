@@ -1,59 +1,75 @@
 {
-    "expo": {
-        "name": "ERPGulf Authenticator",
-        "slug": "authenticator",
-        "version": "1.0.0",
-        "orientation": "portrait",
-        "userInterfaceStyle": "light",
-        "backgroundColor": "#FFFFFF",
-        "icon": "./assets/images/icon.png",
-        "ios": {
-            "bundleIdentifier": "com.erpgulf.authenticator",
-            "icon": "./assets/images/icon.png"
-        },
-        "android": {
-            "package": "com.erpgulf.authenticator",
-            "adaptiveIcon": {
-                "foregroundImage": "./assets/images/adaptive-icon.png",
-                "monochromeImage": "./assets/images/adaptive-icon-monochrome.png",
-                "backgroundColor": "#FFFFFF"
-            }
-        },
-        "plugins": [
-            "expo-router",
-            [
-                "@erpgulf/authenticator",
-                {
-                    "cameraPermission": "Allow $(PRODUCT_NAME) to scan sign-in QR codes.",
-                    "faceIDPermission": "Allow $(PRODUCT_NAME) to use Face ID to unlock your codes."
-                }
-            ],
-            [
-                "expo-image-picker",
-                {
-                    "microphonePermission": false
-                }
-            ],
-            [
-                "expo-notifications",
-                {
-                    "icon": "./assets/images/notification-icon.png",
-                    "color": "#77224C"
-                }
-            ],
-            [
-                "expo-splash-screen",
-                {
-                    "image": "./assets/images/splash-icon.png",
-                    "imageWidth": 200,
-                    "resizeMode": "contain",
-                    "backgroundColor": "#FFFFFF"
-                }
-            ]
+  "expo": {
+    "name": "ERPGulf Authenticator",
+    "slug": "authenticator",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFFFFF",
+    "icon": "./assets/images/icon.png",
+    "ios": {
+      "bundleIdentifier": "com.erpgulf.authenticator",
+      "icon": "./assets/images/icon.png",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "remote-notification"
         ],
-        "scheme": "erpgulfauthenticator",
-        "experiments": {
-            "typedRoutes": true
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "entitlements": {
+        "aps-environment": "production"
+      },
+      "appleTeamId": "SUPX86T2S8"
+    },
+    "android": {
+      "package": "com.erpgulf.authenticator",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "monochromeImage": "./assets/images/adaptive-icon-monochrome.png",
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "@erpgulf/authenticator/app.plugin.cjs",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to scan sign-in QR codes.",
+          "faceIDPermission": "Allow $(PRODUCT_NAME) to use Face ID to unlock your codes."
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#77224C"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF"
+        }
+      ]
+    ],
+    "scheme": "erpgulfauthenticator",
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "89c2f68e-64b3-4025-a3ef-a0b926c9259f"
+      }
     }
+  }
 }
